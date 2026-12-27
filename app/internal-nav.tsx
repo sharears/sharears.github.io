@@ -4,6 +4,7 @@ const navigationItems = [
   { label: "Home", href: "/" },
   { label: "Research", href: "/research" },
   { label: "Teaching", href: "/teaching" },
+  { label: "Educational Tools", href: "/tools" },
   { label: "Publications", href: "/publications" },
   { label: "Service & outreach", href: "/service" },
 ] as const;

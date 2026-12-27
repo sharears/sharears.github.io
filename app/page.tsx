@@ -1,4 +1,5 @@
 import Link from "./static-link";
+import EducationalTools from "./educational-tools";
 
 const serviceHighlights = [
   {
@@ -167,6 +168,7 @@ export function PortfolioPage({ view = "home" }: { view?: PortfolioView }) {
             <nav className="homeSectionLinks" aria-label="Portfolio sections">
               <Link href="/research" prefetch={true}>Research</Link>
               <Link href="/teaching" prefetch={true}>Teaching</Link>
+              <Link href="/tools" prefetch={true}>Educational Tools</Link>
               <Link href="/publications" prefetch={true}>Publications</Link>
               <Link href="/service" prefetch={true}>Service &amp; outreach</Link>
             </nav>
@@ -176,6 +178,8 @@ export function PortfolioPage({ view = "home" }: { view?: PortfolioView }) {
           </div>
         </div>
       </section>
+
+      <EducationalTools variant="home" />
 
       <section className="homeJourney" aria-labelledby="home-journey-title">
         <div className="homeJourneyInner">
@@ -251,6 +255,7 @@ export function PortfolioPage({ view = "home" }: { view?: PortfolioView }) {
               <Link href="/teaching/statement" prefetch={true}><strong>Complete statement</strong><span>Read ↗</span></Link>
               <Link href="/teaching/materials" prefetch={true}><strong>Sample materials</strong><span aria-hidden="true">↗</span></Link>
               <Link href="/teaching/evidence" prefetch={true}><strong>Teaching evidence</strong><span aria-hidden="true">↗</span></Link>
+              <a href="#teaching-innovation"><strong>Educational tools</strong><span aria-hidden="true">↓</span></a>
             </nav>
           </article>
           <div className="experiencePanel">
@@ -267,6 +272,8 @@ export function PortfolioPage({ view = "home" }: { view?: PortfolioView }) {
             </div>
           </div>
         </div>
+
+        <EducationalTools variant="teaching" />
 
         <div className="experienceStrip teachingFooterStrip teachingAchievements" aria-label="Teaching and mentoring highlights">
           <div className="achievementBlock">
