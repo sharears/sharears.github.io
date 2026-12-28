@@ -370,3 +370,114 @@
   .educationalTools--teaching{margin-top:30px}
 }
 @media(max-width:620px){.educationalToolsGrid{grid-template-columns:1fr}}
+
+
+/* One consistent seven-item navigation, on every portfolio page. */
+.portfolioNav{justify-content:center;overflow:visible;gap:0;padding:0 clamp(22px,5vw,76px)}
+.portfolioNavInner{position:relative;width:100%;max-width:1216px;display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,40px)}
+.portfolioNavLinks{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,38px);min-width:0}
+.portfolioNavLinks>a,.portfolioConnectToggle,.portfolioMobileToggle{position:relative;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:700 clamp(14px,1.2vw,16px)/1.4 Helvetica,Arial,sans-serif;letter-spacing:.01em;color:var(--ink);padding:10px 0;border:0;background:transparent;cursor:pointer}
+.portfolioNavLinks>a::after,.portfolioConnectToggle::after{position:absolute;content:"";left:0;right:0;bottom:4px;height:1px;transform:scaleX(0);background:var(--rust);transition:transform .18s ease}
+.portfolioNavLinks>a:hover,.portfolioNavLinks>a:focus-visible,.portfolioNavLinks>a.isCurrent,.portfolioConnectToggle:hover,.portfolioConnectToggle[aria-expanded="true"]{color:var(--rust)}
+.portfolioNavLinks>a:hover::after,.portfolioNavLinks>a:focus-visible::after,.portfolioNavLinks>a.isCurrent::after,.portfolioConnectToggle[aria-expanded="true"]::after{transform:scaleX(1)}
+.portfolioConnect{position:relative;flex:none}
+.connectChevron{font-size:18px;line-height:1;color:var(--rust);transition:transform .18s ease}
+.portfolioConnectToggle[aria-expanded="true"] .connectChevron{transform:rotate(180deg)}
+.portfolioConnectMenu{position:absolute;right:0;top:calc(100% + 10px);min-width:210px;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 36px rgba(23,40,33,.15);padding:7px 0;z-index:50}
+.portfolioConnectMenu[hidden]{display:none}
+.portfolioConnectMenu>a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;font-size:15px;font-weight:600;color:var(--forest)}
+.portfolioConnectMenu>a span{color:var(--rust)}
+.portfolioConnectMenu>a:hover,.portfolioConnectMenu>a:focus-visible{background:var(--cream);color:var(--rust)}
+.portfolioMobileToggle{display:none}
+@media(max-width:900px){
+  .portfolioNav{height:66px;padding:0 22px}
+  .portfolioNavInner{justify-content:space-between}
+  .portfolioMobileToggle{display:inline-flex;font-size:15px}
+  .portfolioConnectToggle{font-size:15px}
+  .portfolioNavLinks{display:none;position:absolute;top:calc(100% + 11px);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 36px rgba(23,40,33,.15);padding:8px 0}
+  .portfolioNavLinks.isOpen{display:flex}
+  .portfolioNavLinks>a{font-size:15px;padding:12px 16px}
+  .portfolioNavLinks>a.isCurrent{background:var(--cream)}
+  .portfolioNavLinks>a::after{display:none}
+}
+
+/* Compact, three-column home page: all principal sections in a single desktop view. */
+.homeOverview{--homeGutter:clamp(28px,5vw,90px);max-width:1440px;margin:0 auto}
+.homeOverview .homeCover{width:100%;height:auto;min-height:0;padding:12px var(--homeGutter) 0;margin:0;max-width:none}
+.homeOverview .homeCoverArt{height:100%;min-height:0;background:var(--paper)}
+.homeOverview .homeCoverArt::before,.homeOverview .homeCoverArt::after{display:none}
+.homeOverview .homeCover img{width:100%;height:100%;object-fit:cover;object-position:center center;filter:none;mix-blend-mode:normal}
+.homeOverview .profileHero{width:100%;max-width:none;height:auto;min-height:0;margin:0;padding:clamp(12px,2svh,22px) var(--homeGutter);display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:center}
+.homeOverview .profileColumn{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;min-width:0;gap:10px;height:auto;transform:none}
+.homeOverview .profilePhoto{width:min(100%,230px);height:clamp(123px,22svh,205px);min-height:0;aspect-ratio:auto;margin:0}
+.homeOverview .profilePhoto>img{height:100%;width:100%;object-fit:cover;object-position:center 29%}
+.homeOverview .socialIcons{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1vw,14px)}
+.homeOverview .socialIcons a{width:clamp(22px,2.2vw,29px);height:clamp(22px,2.2vw,29px);padding:2px}
+.homeOverview .profileContent{display:flex;min-width:0;min-height:0;height:auto;padding:0;align-items:center;justify-content:center;text-align:left}
+.homeOverview .homeIntroBlock{display:block;padding:0;width:100%;background:transparent}
+.homeOverview .homeIntroBlock>p:last-child{font:500 clamp(15px,1.48vw,20px)/1.48 Helvetica,Arial,sans-serif;letter-spacing:0;margin:0;color:#42534b;max-width:none}
+.homeOverview .homeIntroBlock strong{color:var(--ink);font-weight:700}
+.homeNoticeBoard{min-width:0;align-self:center;background:var(--cream);border:1px solid var(--line);border-top:3px solid var(--green);padding:clamp(12px,1.6vw,20px)}
+.homeNoticeBoard h2{font:700 clamp(19px,1.9vw,25px)/1.15 Helvetica,Arial,sans-serif;letter-spacing:-.025em;margin:0 0 10px;color:var(--forest)}
+.homeNoticeList{display:grid}
+.homeNoticeList article{padding:10px 0;border-top:1px solid #d1d1c5}
+.homeNoticeList article:last-child{padding-bottom:0}
+.homeNoticeList h3{font:700 clamp(14px,1.25vw,17px)/1.25 Helvetica,Arial,sans-serif;margin:0 0 5px;color:var(--forest)}
+.homeNoticeList h3 a{display:inline;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a4b8a8}
+.homeNoticeList h3 a span{color:var(--rust);white-space:nowrap}
+.homeNoticeList h3 a:hover,.homeNoticeList h3 a:focus-visible{color:var(--rust);text-decoration-color:var(--rust)}
+.homeNoticeList p{font:400 clamp(12px,1.04vw,14px)/1.42 Helvetica,Arial,sans-serif;margin:0;color:#526159}
+.homeOverview .homeJourney{width:100%;max-width:none;height:auto;min-height:0;padding:0 var(--homeGutter);margin:0}
+.homeOverview .homeJourneyInner{height:auto;min-height:0;padding:12px 0;gap:clamp(14px,2vw,26px);grid-template-columns:minmax(120px,.75fr) minmax(0,4fr);align-items:center}
+.homeOverview .homeJourneyTimeline{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;grid-template-rows:44px auto auto auto;row-gap:4px}
+.homeOverview .homeJourneyTimeline>div{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-items:start;justify-items:center;justify-content:normal;min-height:0;padding:9px clamp(5px,1vw,14px) 4px;text-align:center}
+.homeOverview .journeyInstitutionLogo{width:min(100%,165px);height:44px;margin:0;align-self:center;justify-self:center}
+.homeOverview .journeyInstitutionLogo img{display:block;width:auto;height:auto;max-width:100%;max-height:41px;object-fit:contain}
+.homeOverview .homeJourneyTimeline>div>span{font-size:clamp(10px,1.02vw,14px);line-height:1.25;margin:0;align-self:start}
+.homeOverview .homeJourneyTimeline h3{font-size:clamp(12px,1.2vw,17px);line-height:1.2;margin:0;align-self:start}
+.homeOverview .homeJourneyTimeline p{font-size:clamp(11px,1.12vw,15px);line-height:1.28;margin:0;align-self:start;min-width:0}
+.homeOverview .homeJourneyTimeline p a{display:inline;overflow-wrap:normal}
+.homeOverview .homeJourneyTimeline p a::after{margin-left:4px}
+@media(min-width:901px){
+  .homeOverview{min-height:calc(100svh - 78px);display:grid;grid-template-rows:clamp(145px,29svh,310px) minmax(min-content,1fr) auto}
+}
+@media(min-width:901px) and (max-height:740px){
+  .homeOverview{grid-template-rows:clamp(120px,26svh,195px) minmax(min-content,1fr) auto}
+  .homeOverview .profileHero{padding-top:10px;padding-bottom:10px}
+  .homeOverview .profilePhoto{height:clamp(115px,22svh,155px)}
+  .homeOverview .homeIntroBlock>p:last-child{font-size:clamp(14px,1.4vw,18px);line-height:1.4}
+  .homeNoticeBoard{padding:12px 14px}
+  .homeNoticeList article{padding:8px 0}
+  .homeOverview .homeJourneyInner{padding:9px 0}
+  .homeOverview .homeJourneyTimeline{grid-template-rows:36px auto auto auto;row-gap:3px}
+  .homeOverview .journeyInstitutionLogo{height:36px}
+  .homeOverview .journeyInstitutionLogo img{max-height:34px}
+}
+@media(max-width:900px){
+  .homeOverview{--homeGutter:22px}
+  .homeOverview .homeCover{height:clamp(150px,27vw,230px)}
+  .homeOverview .profileHero{grid-template-columns:minmax(130px,.75fr) minmax(0,1.55fr);gap:22px;padding-top:22px;padding-bottom:24px}
+  .homeOverview .profilePhoto{height:clamp(150px,28vw,220px)}
+  .homeOverview .homeIntroBlock>p:last-child{font-size:17px}
+  .homeNoticeBoard{grid-column:1/-1}
+  .homeNoticeList{grid-template-columns:1fr 1fr;gap:14px}
+  .homeNoticeList article:last-child{padding-bottom:10px}
+  .homeNoticeList h3{font-size:17px}
+  .homeNoticeList p{font-size:14px}
+  .homeOverview .homeJourneyInner{display:block;padding:18px 0}
+  .homeOverview .homeJourneyHeading{padding:0 0 18px}
+  .homeOverview .homeJourneyTimeline{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;row-gap:10px}
+  .homeOverview .homeJourneyTimeline>div{grid-row:span 1;grid-template-rows:44px 17px minmax(32px,auto) minmax(34px,auto);row-gap:5px;padding:12px}
+  .homeOverview .homeJourneyTimeline h3{font-size:16px}
+  .homeOverview .homeJourneyTimeline p{font-size:13px}
+}
+@media(max-width:520px){
+  .homeOverview .profileHero{grid-template-columns:1fr;gap:22px}
+  .homeOverview .profilePhoto{width:190px;height:195px}
+  .homeOverview .profileContent{text-align:center}
+  .homeOverview .homeIntroBlock>p:last-child{font-size:17px}
+  .homeNoticeList{grid-template-columns:1fr;gap:0}
+  .homeOverview .homeJourneyTimeline>div{padding:12px 6px;grid-template-rows:44px 17px minmax(38px,auto) minmax(38px,auto)}
+  .homeOverview .homeJourneyTimeline h3{font-size:14px}
+  .homeOverview .homeJourneyTimeline p{font-size:12px}
+}

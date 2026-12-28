@@ -1,5 +1,6 @@
 import Link from "./static-link";
 import EducationalTools from "./educational-tools";
+import InternalNav from "./internal-nav";
 
 const serviceHighlights = [
   {
@@ -106,10 +107,8 @@ export function PortfolioPage({ view = "home" }: { view?: PortfolioView }) {
   return (
     <main>
       {view === "home" && (<>
-      <nav className="nav homeNav" aria-label="Main navigation">
-        <a className="brand" href="#top" aria-label="Sharear Saon home">SS<span>.</span></a>
-        <a className="navCta" href="mailto:sharearsaon@outlook.com">Let&apos;s connect <span>↗</span></a>
-      </nav>
+      <InternalNav current="Home" />
+      <div className="homeOverview">
 
       <section className="homeCover" id="top" aria-label="RNA sequence to structure">
         <div className="homeCoverArt">
@@ -164,22 +163,25 @@ export function PortfolioPage({ view = "home" }: { view?: PortfolioView }) {
         </div>
 
         <div className="profileContent">
-          <div className="homeNavigationBlock">
-            <nav className="homeSectionLinks" aria-label="Portfolio sections">
-              <Link href="/research" prefetch={true}>Research</Link>
-              <Link href="/teaching" prefetch={true}>Teaching</Link>
-              <Link href="/tools" prefetch={true}>Educational Tools</Link>
-              <Link href="/publications" prefetch={true}>Publications</Link>
-              <Link href="/service" prefetch={true}>Service &amp; outreach</Link>
-            </nav>
-          </div>
           <div className="homeIntroBlock">
             <p>I&apos;m <strong>Sharear Saon</strong>, a computational researcher and postdoctoral scholar in chemistry at Penn State. I investigate how RNA chemistry, noncanonical base pairing, and molecular interactions influence RNA structure and function. My work combines structural bioinformatics, computational modeling, and experimental evidence, alongside a commitment to teaching and mentoring. Explore my research, teaching, and academic contributions.</p>
           </div>
         </div>
-      </section>
 
-      <EducationalTools variant="home" />
+        <aside className="homeNoticeBoard" aria-labelledby="home-notice-title">
+          <h2 id="home-notice-title">Notice Board</h2>
+          <div className="homeNoticeList">
+            <article>
+              <h3><a href="https://sharears.github.io/RNA_explorer/" target="_blank" rel="noopener noreferrer">RNA Explorer <span aria-hidden="true">↗</span></a></h3>
+              <p>Interactive exploration of RNA structure, from building blocks to 3D.</p>
+            </article>
+            <article>
+              <h3><a href="https://sharears.github.io/biochemistry-learning-platform/" target="_blank" rel="noopener noreferrer">Biochemistry Learning Platform <span aria-hidden="true">↗</span></a></h3>
+              <p>Interactive lessons, molecular visualization, and biochemistry practice.</p>
+            </article>
+          </div>
+        </aside>
+      </section>
 
       <section className="homeJourney" aria-labelledby="home-journey-title">
         <div className="homeJourneyInner">
@@ -222,6 +224,7 @@ export function PortfolioPage({ view = "home" }: { view?: PortfolioView }) {
           </div>
         </div>
       </section>
+      </div>
       </>)}
 
       {view === "research" && (<>
