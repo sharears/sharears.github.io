@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "./static-link";
+import { contactLinks, ContactIcon } from "./contact-links";
 
 const navigationItems = [
   { label: "Home", href: "/", key: "Home" },
@@ -12,13 +13,7 @@ const navigationItems = [
   { label: "Service and Outreach", href: "/service", key: "Service & outreach" },
 ] as const;
 
-const contactLinks = [
-  { label: "Email", href: "mailto:sharearsaon@outlook.com", external: false },
-  { label: "Google Scholar", href: "https://scholar.google.com/citations?user=R4YwA5EAAAAJ&hl=en", external: true },
-  { label: "GitHub", href: "https://github.com/sharears", external: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/mdsharearsaon/", external: true },
-  { label: "Twitter", href: "https://x.com/sharear_saon?s=11&t=6ZwlgSopy0pnPldGXmbaUA", external: true },
-] as const;
+
 
 type InternalNavProps = {
   current?: (typeof navigationItems)[number]["key"];
@@ -87,7 +82,8 @@ export default function InternalNav({ current }: InternalNavProps) {
             {contactLinks.map((item) => (
               <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined} onClick={() => setConnectOpen(false)}>
-                {item.label} <span aria-hidden="true">↗</span>
+                <ContactIcon label={item.label} />
+                <span>{item.label}</span>
               </a>
             ))}
           </div>

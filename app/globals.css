@@ -385,8 +385,8 @@
 .portfolioConnectToggle[aria-expanded="true"] .connectChevron{transform:rotate(180deg)}
 .portfolioConnectMenu{position:absolute;right:0;top:calc(100% + 10px);min-width:210px;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 36px rgba(23,40,33,.15);padding:7px 0;z-index:50}
 .portfolioConnectMenu[hidden]{display:none}
-.portfolioConnectMenu>a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;font-size:15px;font-weight:600;color:var(--forest)}
-.portfolioConnectMenu>a span{color:var(--rust)}
+.portfolioConnectMenu>a{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:12px 16px;font-size:15px;font-weight:600;color:var(--forest)}
+.portfolioConnectMenu>a svg{display:block;width:21px;height:21px;flex:0 0 21px;color:inherit}
 .portfolioConnectMenu>a:hover,.portfolioConnectMenu>a:focus-visible{background:var(--cream);color:var(--rust)}
 .portfolioMobileToggle{display:none}
 @media(max-width:900px){
@@ -407,9 +407,9 @@
 .homeOverview .homeCoverArt{height:100%;min-height:0;background:var(--paper)}
 .homeOverview .homeCoverArt::before,.homeOverview .homeCoverArt::after{display:none}
 .homeOverview .homeCover img{width:100%;height:100%;object-fit:cover;object-position:center center;filter:none;mix-blend-mode:normal}
-.homeOverview .profileHero{width:100%;max-width:none;height:auto;min-height:0;margin:0;padding:clamp(12px,2svh,22px) var(--homeGutter);display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:center}
+.homeOverview .profileHero{width:100%;max-width:none;height:auto;min-height:0;margin:0;padding:10px var(--homeGutter) 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:center}
 .homeOverview .profileColumn{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;min-width:0;gap:10px;height:auto;transform:none}
-.homeOverview .profilePhoto{width:min(100%,230px);height:clamp(123px,22svh,205px);min-height:0;aspect-ratio:auto;margin:0}
+.homeOverview .profilePhoto{width:min(100%,345px,37svh);height:auto;min-height:0;aspect-ratio:230 / 205;margin:0}
 .homeOverview .profilePhoto>img{height:100%;width:100%;object-fit:cover;object-position:center 29%}
 .homeOverview .socialIcons{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1vw,14px)}
 .homeOverview .socialIcons a{width:clamp(22px,2.2vw,29px);height:clamp(22px,2.2vw,29px);padding:2px}
@@ -424,7 +424,6 @@
 .homeNoticeList article:last-child{padding-bottom:0}
 .homeNoticeList h3{font:700 clamp(14px,1.25vw,17px)/1.25 Helvetica,Arial,sans-serif;margin:0 0 5px;color:var(--forest)}
 .homeNoticeList h3 a{display:inline;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a4b8a8}
-.homeNoticeList h3 a span{color:var(--rust);white-space:nowrap}
 .homeNoticeList h3 a:hover,.homeNoticeList h3 a:focus-visible{color:var(--rust);text-decoration-color:var(--rust)}
 .homeNoticeList p{font:400 clamp(12px,1.04vw,14px)/1.42 Helvetica,Arial,sans-serif;margin:0;color:#526159}
 .homeOverview .homeJourney{width:100%;max-width:none;height:auto;min-height:0;padding:0 var(--homeGutter);margin:0}
@@ -437,14 +436,14 @@
 .homeOverview .homeJourneyTimeline h3{font-size:clamp(12px,1.2vw,17px);line-height:1.2;margin:0;align-self:start}
 .homeOverview .homeJourneyTimeline p{font-size:clamp(11px,1.12vw,15px);line-height:1.28;margin:0;align-self:start;min-width:0}
 .homeOverview .homeJourneyTimeline p a{display:inline;overflow-wrap:normal}
-.homeOverview .homeJourneyTimeline p a::after{margin-left:4px}
+.homeOverview .homeJourneyTimeline p a::after{content:none;margin:0}
 @media(min-width:901px){
-  .homeOverview{min-height:calc(100svh - 78px);display:grid;grid-template-rows:clamp(145px,29svh,310px) minmax(min-content,1fr) auto}
+  .homeOverview{display:grid;grid-template-rows:clamp(145px,29svh,310px) auto auto;align-content:start}
 }
 @media(min-width:901px) and (max-height:740px){
-  .homeOverview{grid-template-rows:clamp(120px,26svh,195px) minmax(min-content,1fr) auto}
+  .homeOverview{grid-template-rows:clamp(120px,26svh,195px) auto auto}
   .homeOverview .profileHero{padding-top:10px;padding-bottom:10px}
-  .homeOverview .profilePhoto{height:clamp(115px,22svh,155px)}
+  .homeOverview .profilePhoto{width:min(100%,345px,37svh)}
   .homeOverview .homeIntroBlock>p:last-child{font-size:clamp(14px,1.4vw,18px);line-height:1.4}
   .homeNoticeBoard{padding:12px 14px}
   .homeNoticeList article{padding:8px 0}
@@ -456,8 +455,8 @@
 @media(max-width:900px){
   .homeOverview{--homeGutter:22px}
   .homeOverview .homeCover{height:clamp(150px,27vw,230px)}
-  .homeOverview .profileHero{grid-template-columns:minmax(130px,.75fr) minmax(0,1.55fr);gap:22px;padding-top:22px;padding-bottom:24px}
-  .homeOverview .profilePhoto{height:clamp(150px,28vw,220px)}
+  .homeOverview .profileHero{grid-template-columns:minmax(130px,.95fr) minmax(0,1.35fr);gap:18px;padding-top:14px;padding-bottom:14px}
+  .homeOverview .profilePhoto{width:min(100%,345px);height:auto;aspect-ratio:230 / 220}
   .homeOverview .homeIntroBlock>p:last-child{font-size:17px}
   .homeNoticeBoard{grid-column:1/-1}
   .homeNoticeList{grid-template-columns:1fr 1fr;gap:14px}
@@ -473,7 +472,7 @@
 }
 @media(max-width:520px){
   .homeOverview .profileHero{grid-template-columns:1fr;gap:22px}
-  .homeOverview .profilePhoto{width:190px;height:195px}
+  .homeOverview .profilePhoto{width:min(100%,285px);height:auto;aspect-ratio:190 / 195}
   .homeOverview .profileContent{text-align:center}
   .homeOverview .homeIntroBlock>p:last-child{font-size:17px}
   .homeNoticeList{grid-template-columns:1fr;gap:0}
